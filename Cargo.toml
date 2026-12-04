@@ -1,0 +1,18 @@
+[package]
+name = "winmm"
+version = "0.1.0"
+edition = "2024"
+description = "Drop-in winmm.dll proxy mod loader for VIctory"
+repository = "https://github.com/outcome/VI-DLL-Loader"
+readme = "README.md"
+
+[lib]
+name = "winmm" # Proxy for winmm.dll, imported by all VIctory builds
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = "s"
+panic = "abort"
+strip = true
+lto = true
+codegen-units = 1
