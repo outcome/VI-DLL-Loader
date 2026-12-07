@@ -18,6 +18,9 @@ A lightweight drop-in `winmm.dll` proxy that loads mod DLLs for GTA VI under VIc
 | [lobomfz/VIctory-xmem](https://github.com/lobomfz/VIctory-xmem) | VI-Ultrawide v0.1.6 | 3440x1440, 115 patches | Arch | 7900XTX |
 | [Tim-van-Oudheusden/VIctory-xmem-RDNA3](https://github.com/Tim-van-Oudheusden/VIctory-xmem-RDNA3) | VI-Ultrawide v0.1.6 | 3440x1440, 125 patches | Arch | 7900XTX |
 | [dfmbrollins/victory-linux-nvidia](https://github.com/dfmbrollins/victory-linux-nvidia) | VI-Ultrawide v0.1.6 | 3440x1440, 115 patches | Arch | RTX 3060 |
+| CNF (`larp`) | VI-Ultrawide v0.2.0 (unreleased) | 3440x1440, 128 patches, world/menus/map checked | Arch | RTX 3060 |
+| Mandy (Leonida) | VI-Ultrawide v0.2.0 (unreleased) | 3440x1440, 128 patches, world/menus/map checked | Arch | RTX 3060 |
+| [lobomfz/PengVIn](https://github.com/lobomfz/PengVIn) `fast` branch | VI-Ultrawide v0.2.0 (unreleased) | 3440x1440, 120-128 patches, world/menus/map checked | Arch | 7900XTX |
 
 ## Install
 
@@ -44,6 +47,11 @@ The loader goes next to the fork executable you actually launch, **not normally 
    ./run.sh play 'WINEDLLOVERRIDES=mmdevapi=b;d3d12,d3d12core,dxgi=n;d3dcompiler_47=n,b;winemenubuilder.exe=d;winmm=n,b'
    ```
    For other Proton forks, append `winmm=n,b` to their existing override string instead. **Windows:** no override is needed.
+
+   Forks with their own launcher:
+   - **CNF (`larp`):** put `winmm.dll` and `DLL_Loader/` next to `larp.exe` and start `launch-linux.sh` with `WINEDLLOVERRIDES='winmm=n,b'`; the launcher keeps its own `d3d12`/`dxgi` overrides and merges yours.
+   - **Mandy (Leonida):** put them next to `leonida.exe` (the folder you run it from) and add `winmm=n,b` to the `WINEDLLOVERRIDES` your launch command sets, for example `d3d12,d3d12core=n;dxgi=n,b;d3dcompiler_47=n,b;mmdevapi=b;winmm=n,b;winemenubuilder.exe=d`.
+   - **PengVIn:** put them next to `victory.exe` and pass the override as the last argument, as for the xmem forks: `./run.sh play 'WINEDLLOVERRIDES=mmdevapi=b;d3dcompiler_47=n,b;winmm=n,b;winemenubuilder.exe=d'`.
 4. Start the game. Check `DLL_Loader/DLL_Loader.log` for one `loaded` line per enabled mod.
 
 To uninstall, close the game, remove `winmm.dll` and then delete `DLL_Loader/` if you no longer need its mods and settings.
