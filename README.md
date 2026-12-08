@@ -11,17 +11,6 @@ A lightweight drop-in `winmm.dll` proxy that loads mod DLLs for GTA VI on the PC
 - **Readable load log**: `DLL_Loader/DLL_Loader.log` reports which mods loaded, were skipped, or failed.
 - **Drop-in proxy**: forwards `winmm.dll` calls to Windows' real system DLL; no port or game files are modified.
 
-## Tested on
-
-| Fork | Mod | Result | OS | Hardware |
-|---|---|---|---|---|
-| [lobomfz/VIctory-xmem](https://github.com/lobomfz/VIctory-xmem) | VI-Ultrawide v0.1.6 | 3440x1440, 115 patches | Arch | 7900XTX |
-| [Tim-van-Oudheusden/VIctory-xmem-RDNA3](https://github.com/Tim-van-Oudheusden/VIctory-xmem-RDNA3) | VI-Ultrawide v0.1.6 | 3440x1440, 125 patches | Arch | 7900XTX |
-| [dfmbrollins/victory-linux-nvidia](https://github.com/dfmbrollins/victory-linux-nvidia) | VI-Ultrawide v0.1.6 | 3440x1440, 115 patches | Arch | RTX 3060 |
-| CNF (`larp`) | VI-Ultrawide v0.1.9 (unreleased) | 3440x1440, 128 patches, world/menus/map checked | Arch | RTX 3060 |
-| Mandy (Leonida) | VI-Ultrawide v0.1.9 (unreleased) | 3440x1440, 128 patches, world/menus/map checked | Arch | RTX 3060 |
-| [lobomfz/PengVIn](https://github.com/lobomfz/PengVIn) `fast` branch | VI-Ultrawide v0.1.9 (unreleased) | 3440x1440, 120-128 patches, world/menus/map checked | Arch | 7900XTX |
-
 ## Install
 
 The loader goes next to the executable you actually launch, **not normally in the GTA VI game folder**. Pick your port:
@@ -123,6 +112,17 @@ Restart the game after changing this file.
 2. The proxy loads Windows' real `winmm.dll` and forwards its exports.
 3. The loader synchronizes `config.ini`, loads each enabled DLL from `DLL_Loader/dlls/`, and records the result in `DLL_Loader.log`.
 4. A small background task keeps mod settings linked into `DLL_Loader/configs/`.
+
+## Tested on
+
+| Fork | Mod | Result | OS | Hardware |
+|---|---|---|---|---|
+| [lobomfz/VIctory-xmem](https://github.com/lobomfz/VIctory-xmem) | VI-Ultrawide v0.1.6 | 3440x1440, 115 patches | Arch | 7900XTX |
+| [Tim-van-Oudheusden/VIctory-xmem-RDNA3](https://github.com/Tim-van-Oudheusden/VIctory-xmem-RDNA3) | VI-Ultrawide v0.1.6 | 3440x1440, 125 patches | Arch | 7900XTX |
+| [dfmbrollins/victory-linux-nvidia](https://github.com/dfmbrollins/victory-linux-nvidia) | VI-Ultrawide v0.1.6 | 3440x1440, 115 patches | Arch | RTX 3060 |
+| CNF (`larp`) | VI-Ultrawide v0.1.9 (unreleased) | 3440x1440, 128 patches, world/menus/map checked | Arch | RTX 3060 |
+| Mandy (Leonida) | VI-Ultrawide v0.1.9 (unreleased) | 3440x1440, 128 patches, world/menus/map checked | Arch | RTX 3060 |
+| [lobomfz/PengVIn](https://github.com/lobomfz/PengVIn) `fast` branch | VI-Ultrawide v0.1.9 (unreleased) | 3440x1440, 120-128 patches, world/menus/map checked | Arch | 7900XTX |
 
 ## Feedback
 
