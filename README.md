@@ -120,9 +120,9 @@ Restart the game after changing this file.
 | [lobomfz/VIctory-xmem](https://github.com/lobomfz/VIctory-xmem) | VI-Ultrawide v0.1.6 | 3440x1440, 115 patches | Arch | 7900XTX |
 | [Tim-van-Oudheusden/VIctory-xmem-RDNA3](https://github.com/Tim-van-Oudheusden/VIctory-xmem-RDNA3) | VI-Ultrawide v0.1.6 | 3440x1440, 125 patches | Arch | 7900XTX |
 | [dfmbrollins/victory-linux-nvidia](https://github.com/dfmbrollins/victory-linux-nvidia) | VI-Ultrawide v0.1.6 | 3440x1440, 115 patches | Arch | RTX 3060 |
-| CNF (`larp`) | VI-Ultrawide v0.1.9 (unreleased) | 3440x1440, 128 patches, world/menus/map checked | Arch | RTX 3060 |
-| Mandy (Leonida) | VI-Ultrawide v0.1.9 (unreleased) | 3440x1440, 128 patches, world/menus/map checked | Arch | RTX 3060 |
-| [lobomfz/PengVIn](https://github.com/lobomfz/PengVIn) `fast` branch | VI-Ultrawide v0.1.9 (unreleased) | 3440x1440, 120-128 patches, world/menus/map checked | Arch | 7900XTX |
+| CNF (`larp`) | VI-Ultrawide v0.1.9 | 3440x1440, 128 patches, world/menus/map checked | Arch | RTX 3060 |
+| Mandy (Leonida) | VI-Ultrawide v0.1.9 | 3440x1440, 128 patches, world/menus/map checked | Arch | RTX 3060 |
+| [lobomfz/PengVIn](https://github.com/lobomfz/PengVIn) `fast` branch | VI-Ultrawide v0.1.9 | 3440x1440, 120-128 patches, world/menus/map checked | Arch | 7900XTX |
 
 ## Feedback
 
