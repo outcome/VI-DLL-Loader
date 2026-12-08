@@ -1,4 +1,4 @@
-//! VI-DLL-Loader: winmm.dll proxy for VIctory that loads mod DLLs from `DLL_Loader/dlls/`,
+//! VI-DLL-Loader: winmm.dll proxy for the GTA VI PC ports (VIctory, CNF/LARP, PengVIn, Mandy/Leonida) that loads mod DLLs from `DLL_Loader/dlls/`,
 //! manages `DLL_Loader/config.ini` automatically, and links mod `.ini` files into `DLL_Loader/configs/`.
 #![allow(unsafe_code)]
 

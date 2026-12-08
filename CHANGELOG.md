@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Verified
-- Loads VI-Ultrawide (v0.2.0, unreleased) and it patches GTA VI v1.0.2.1 on CNF (`larp`), Mandy (Leonida) and PengVIn's `fast` branch under Proton, without any loader change. Install notes for each launcher are in the README.
+- Loads VI-Ultrawide (v0.1.9, unreleased) and it patches GTA VI v1.0.2.1 on CNF (`larp`), Mandy (Leonida) and PengVIn's `fast` branch under Proton, without any loader change. Install notes for each launcher are in the README.
 
 ## v0.1.0
 
