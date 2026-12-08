@@ -24,10 +24,15 @@ A lightweight drop-in `winmm.dll` proxy that loads mod DLLs for GTA VI on the PC
 
 ## Install
 
-The loader goes next to the fork executable you actually launch, **not normally in the GTA VI game folder**. For VIctory-xmem, VIctory-xmem-RDNA3 and victory-linux-nvidia, that is `target/x86_64-pc-windows-msvc/release/`, next to the fork's `victory.exe`.
+The loader goes next to the executable you actually launch, **not normally in the GTA VI game folder**. Pick your port:
 
-1. Download `winmm.dll` from the latest VI-DLL-Loader release and copy it next to the fork executable.
-2. Create `DLL_Loader/dlls/` beside it and put your mod DLLs there. For example, rename VI-Ultrawide's `dxgi.dll` to `VI-Ultrawide.dll`:
+<details>
+<summary><b>VIctory &amp; PengVIn</b></summary>
+
+<blockquote>
+
+1. Download `winmm.dll` from the latest VI-DLL-Loader release and copy it next to `victory.exe` (`target/x86_64-pc-windows-msvc/release/`).
+2. Create `DLL_Loader/dlls/` beside it and put your mod DLLs there, for example VI-Ultrawide's `dxgi.dll` renamed to `VI-Ultrawide.dll`:
    ```text
    victory.exe
    winmm.dll
@@ -42,17 +47,49 @@ The loader goes next to the fork executable you actually launch, **not normally 
        uw-options.ini
    ```
    `config.ini`, the log and the settings files are created automatically; the ZIP release also includes the empty folder layout.
-3. **Linux/Proton:** add `winmm=n,b` to the fork's existing `WINEDLLOVERRIDES`; keep its `d3d12`, `d3d12core`, `dxgi` and `d3dcompiler_47` overrides. For the xmem-family forks whose `run.sh` accepts overrides as its last argument, launch with:
-   ```sh
-   ./run.sh play 'WINEDLLOVERRIDES=mmdevapi=b;d3d12,d3d12core,dxgi=n;d3dcompiler_47=n,b;winemenubuilder.exe=d;winmm=n,b'
-   ```
-   For other Proton forks, append `winmm=n,b` to their existing override string instead. **Windows:** no override is needed.
+3. **Windows:** no override is needed. **Linux/Proton:** add `winmm=n,b` to the fork's `WINEDLLOVERRIDES`, keeping its own overrides.
+   - VIctory xmem-family:
+     ```sh
+     ./run.sh play 'WINEDLLOVERRIDES=mmdevapi=b;d3d12,d3d12core,dxgi=n;d3dcompiler_47=n,b;winemenubuilder.exe=d;winmm=n,b'
+     ```
+   - PengVIn:
+     ```sh
+     ./run.sh play 'WINEDLLOVERRIDES=mmdevapi=b;d3dcompiler_47=n,b;winmm=n,b;winemenubuilder.exe=d'
+     ```
 
-   Forks with their own launcher:
-   - **CNF (`larp`):** put `winmm.dll` and `DLL_Loader/` next to `larp.exe` and start `launch-linux.sh` with `WINEDLLOVERRIDES='winmm=n,b'`; the launcher keeps its own `d3d12`/`dxgi` overrides and merges yours.
-   - **Mandy (Leonida):** put them next to `leonida.exe` (the folder you run it from) and add `winmm=n,b` to the `WINEDLLOVERRIDES` your launch command sets, for example `d3d12,d3d12core=n;dxgi=n,b;d3dcompiler_47=n,b;mmdevapi=b;winmm=n,b;winemenubuilder.exe=d`.
-   - **PengVIn:** put them next to `victory.exe` and pass the override as the last argument, as for the xmem forks: `./run.sh play 'WINEDLLOVERRIDES=mmdevapi=b;d3dcompiler_47=n,b;winmm=n,b;winemenubuilder.exe=d'`.
-4. Start the game. Check `DLL_Loader/DLL_Loader.log` for one `loaded` line per enabled mod.
+</blockquote>
+</details>
+
+<details>
+<summary><b>CNF / larp</b></summary>
+
+<blockquote>
+
+1. Put `winmm.dll` and the `DLL_Loader/` folder (same layout as above) next to `larp.exe`.
+2. **Windows:** launch as usual. **Linux/Proton:** start CNF's launcher with `winmm=n,b`. It keeps its own `d3d12`/`dxgi` overrides and merges yours:
+   ```sh
+   GAME_DIR=/path/to/game WINEDLLOVERRIDES='winmm=n,b' LARP_EXE=/path/to/larp.exe ./launch-linux.sh
+   ```
+
+</blockquote>
+</details>
+
+<details>
+<summary><b>Mandy (Leonida)</b></summary>
+
+<blockquote>
+
+1. Put `winmm.dll` and the `DLL_Loader/` folder (same layout as above) next to `leonida.exe` (`d3d12/target/x86_64-pc-windows-msvc/release/`).
+2. **Windows:** launch as usual. **Linux/Proton:** add `winmm=n,b` to the overrides your launch command sets:
+   ```sh
+   WINEDLLOVERRIDES='d3d12,d3d12core=n;dxgi=n,b;d3dcompiler_47=n,b;mmdevapi=b;winmm=n,b;winemenubuilder.exe=d' \
+     wine leonida.exe run /path/to/game/game_scarlett_master.exe --execute --console series-x
+   ```
+
+</blockquote>
+</details>
+
+Then start the game and check `DLL_Loader/DLL_Loader.log` for one `loaded` line per enabled mod.
 
 To uninstall, close the game, remove `winmm.dll` and then delete `DLL_Loader/` if you no longer need its mods and settings.
 
